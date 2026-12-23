@@ -25,6 +25,9 @@ plugins:
   youtube:
     enabled: true
     allowSearch: true
+    remoteCipher:                      # YouTube er signature decode korar server
+      url: "https://cipher.kikkia.dev/"
+      userAgent: "bdbussim-music"
     clients:
       - MUSIC
       - ANDROID_VR
