@@ -19,6 +19,10 @@ lavalink:
       vimeo: true
       http: false
       local: false
+    bufferDurationMs: 800          # voice e pathanor age beshi audio joma rakhe
+    frameBufferDurationMs: 5000    # network lag hole ei buffer theke bajbe
+    opusEncodingQuality: 7         # CPU kom lage
+    resamplingQuality: LOW
     youtubeSearchEnabled: true
     soundcloudSearchEnabled: true
 
