@@ -1,12 +1,10 @@
 #!/bin/bash
 set -e
 
-echo "Starting Lavalink Server in the background..."
-java -Xmx512M -jar /app/Lavalink.jar &
-LAVALINK_PID=$!
+echo "Cleaning old youtube-plugin jars..."
+if [ -d "./plugins" ]; then
+  rm -f ./plugins/youtube-plugin-1.11.4.jar
+fi
 
-echo "Waiting for Lavalink to initialize on port 2333..."
-sleep 12
-
-echo "Starting Groove Music Discord Bot..."
-exec node Groove/index.js
+echo "Starting Lavalink Server..."
+java -jar Lavalink.jar

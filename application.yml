@@ -1,22 +1,16 @@
 server:
   port: 2333
   address: 0.0.0.0
-  http2:
-    enabled: false
 
 lavalink:
-  plugins:
-    - dependency: "dev.lavalink.youtube:youtube-plugin:1.11.4"
-      snapshot: false
   server:
-    password: "${LAVALINK_SERVER_PASSWORD:youshallnotpass}"
+    password: "youshallnotpass"
     sources:
-      youtube: false # Disabled in favor of youtube-plugin
+      youtube: true
       bandcamp: true
       soundcloud: true
       twitch: true
       vimeo: true
-      nico: true
       http: true
       local: false
     filters:
@@ -30,11 +24,10 @@ lavalink:
       rotation: true
       channelMix: true
       lowPass: true
-    nonAllocatingFrameBuffer: false
     bufferDurationMs: 400
     frameBufferDurationMs: 5000
     opusEncodingQuality: 10
-    resamplingQuality: LOW
+    resamplingQuality: HIGH
     trackStuckThresholdMs: 10000
     useSeekGhosting: true
     youtubePlaylistLoadLimit: 6
@@ -42,6 +35,9 @@ lavalink:
     youtubeSearchEnabled: true
     soundcloudSearchEnabled: true
     gc-warnings: true
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
+      snapshot: false
 
 plugins:
   youtube:
@@ -50,14 +46,10 @@ plugins:
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
     clients:
-      - MUSIC
+      - WEB_REMIX
       - WEB
       - ANDROID_VR
-      - TVHTML5EMBEDDED
-
-metrics:
-  prometheus:
-    enabled: false
+      - TVHTML5_SIMPLY_EMBEDDED_PLAYER
 
 logging:
   file:
