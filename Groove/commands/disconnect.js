@@ -46,7 +46,7 @@ module.exports = {
         if (player) {
             player.destroy();
         } else if (voiceConnection) {
-            voiceConnection.disconnect();
+            guild.shard.send({ op: 4, d: { guild_id: guild.id, channel_id: null, self_mute: false, self_deaf: false } });
         }
         
         const container = new ContainerBuilder()
