@@ -207,6 +207,22 @@ client.poru = new Poru(client, nodes, {
     reconnectTries: 5,
 });
 
+// YouTube "Mix" link (list=RD...) load na hole shudhu oi gaan ta load kora hobe
+const originalResolve = client.poru.resolve.bind(client.poru);
+client.poru.resolve = async (options, node) => {
+    const res = await originalResolve(options, node);
+    if (res?.loadType !== 'error') return res;
+
+    let url;
+    try { url = new URL(options.query); } catch { return res; }
+
+    const videoId = url.searchParams.get('v');
+    const isYouTube = /(^|\.)youtube\.com$/.test(url.hostname);
+    if (!isYouTube || !videoId || !url.searchParams.get('list')?.startsWith('RD')) return res;
+
+    return originalResolve({ ...options, query: `https://www.youtube.com/watch?v=${videoId}` }, node);
+};
+
 client.poru.on('nodeConnect', (node) => {
     if (lavaLinkConnected) {
         lavaLinkConnected(node);
