@@ -207,21 +207,23 @@ client.poru = new Poru(client, nodes, {
     reconnectTries: 5,
 });
 
-// YouTube "Mix" link (list=RD...) load na hole shudhu oi gaan ta load kora hobe
+// YouTube "Mix" link (list=RD...) theke list bad diye shudhu gaan ta load kora hoy
 const originalResolve = client.poru.resolve.bind(client.poru);
-client.poru.resolve = async (options, node) => {
-    const res = await originalResolve(options, node);
-    if (res?.loadType !== 'error') return res;
-
-    let url;
-    try { url = new URL(options.query); } catch { return res; }
-
-    const videoId = url.searchParams.get('v');
-    const isYouTube = /(^|\.)youtube\.com$/.test(url.hostname);
-    if (!isYouTube || !videoId || !url.searchParams.get('list')?.startsWith('RD')) return res;
-
-    return originalResolve({ ...options, query: `https://www.youtube.com/watch?v=${videoId}` }, node);
+client.poru.resolve = (options, node) => {
+    let query = options.query;
+    try {
+        const url = new URL(query.trim());
+        const videoId = url.searchParams.get('v');
+        if (/(^|\.)youtube\.com$/.test(url.hostname) && videoId && url.searchParams.get('list')?.startsWith('RD')) {
+            query = `https://www.youtube.com/watch?v=${videoId}`;
+            console.log(`[mix-fix] Mix link -> ${query}`);
+        }
+    } catch {
+        // link na, shadharon search
+    }
+    return originalResolve({ ...options, query }, node);
 };
+printSuccess('Mix link fix active');
 
 client.poru.on('nodeConnect', (node) => {
     if (lavaLinkConnected) {
