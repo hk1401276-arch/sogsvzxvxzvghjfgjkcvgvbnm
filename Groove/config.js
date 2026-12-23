@@ -9,10 +9,10 @@ module.exports = {
 
 
     LAVALINK: {
-        HOSTS: process.env.LAVALINK_HOSTS || '',
-        PORTS: process.env.LAVALINK_PORTS || '',
-        PASSWORDS: process.env.LAVALINK_PASSWORDS || '',
-        SECURES: process.env.LAVALINK_SECURES || ''
+        HOSTS: process.env.LAVALINK_HOSTS || '127.0.0.1',
+        PORTS: process.env.LAVALINK_PORTS || '2333',
+        PASSWORDS: process.env.LAVALINK_PASSWORDS || 'youshallnotpass',
+        SECURES: process.env.LAVALINK_SECURES || 'false'
     },
 
 
