@@ -6,7 +6,7 @@ lavalink:
   server:
     password: "youshallnotpass"
     sources:
-      youtube: true
+      youtube: false
       bandcamp: true
       soundcloud: true
       twitch: true
@@ -46,10 +46,8 @@ plugins:
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
     clients:
-      - WEB_REMIX
       - WEB
       - ANDROID_VR
-      - TVHTML5_SIMPLY_EMBEDDED_PLAYER
 
 logging:
   file:
