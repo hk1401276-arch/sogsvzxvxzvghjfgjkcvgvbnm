@@ -209,7 +209,7 @@ client.poru = new Poru(client, nodes, {
 
 // YouTube "Mix" link (list=RD...) theke list bad diye shudhu gaan ta load kora hoy
 const originalResolve = client.poru.resolve.bind(client.poru);
-client.poru.resolve = (options, node) => {
+client.poru.resolve = async (options, node) => {
     let query = options.query;
     try {
         const url = new URL(query.trim());
@@ -221,7 +221,27 @@ client.poru.resolve = (options, node) => {
     } catch {
         // link na, shadharon search
     }
-    return originalResolve({ ...options, query }, node);
+    const res = await originalResolve({ ...options, query }, node);
+    if (res?.loadType !== 'error') return res;
+
+    // YouTube link load na hole, video r title diye SoundCloud e khoja hoy
+    try {
+        const { hostname } = new URL(query.trim());
+        if (!/(^|\.)(youtube\.com|youtu\.be)$/.test(hostname)) return res;
+
+        const reply = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(query.trim())}`, {
+            signal: AbortSignal.timeout(5000),
+        });
+        if (!reply.ok) return res;
+        const { title } = await reply.json();
+        if (!title) return res;
+
+        console.log(`[sc-fallback] YouTube fail, SoundCloud e khojchi: ${title}`);
+        const fallback = await originalResolve({ ...options, query: title, source: 'scsearch' }, node);
+        return fallback?.tracks?.length ? fallback : res;
+    } catch {
+        return res;
+    }
 };
 printSuccess('Mix link fix active');
 
