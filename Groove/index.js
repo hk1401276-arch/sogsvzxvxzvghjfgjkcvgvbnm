@@ -224,8 +224,27 @@ client.poru.resolve = async (options, node) => {
     const res = await originalResolve({ ...options, query }, node);
     if (res?.loadType !== 'error') return res;
 
-    // YouTube link load na hole, video r title diye SoundCloud e khoja hoy
+    // Poru Lavalink er error message fele dey, tai abar niye log kora hoy
+    const isUrl = /^https?:\/\//i.test(query.trim());
+    const source = options.source || config.MUSIC.DEFAULT_PLATFORM;
     try {
+        const identifier = isUrl ? query.trim() : `${source}:${query}`;
+        const raw = await (node || client.poru.leastUsedNodes[0]).rest.get(`/v4/loadtracks?identifier=${encodeURIComponent(identifier)}`);
+        res.exception = raw?.loadType === 'error' ? raw.data : undefined;
+    } catch (e) {
+        res.exception = { message: e.message };
+    }
+    console.error(`[load-error] ${query} -> ${res.exception?.message || 'no message'} | cause: ${res.exception?.cause || '-'}`);
+
+    try {
+        // Nam diye search fail korle onno source e khoja hoy
+        if (!isUrl) {
+            const other = source === 'scsearch' ? 'ytsearch' : 'scsearch';
+            const retry = await originalResolve({ ...options, query, source: other }, node);
+            return retry?.tracks?.length ? retry : res;
+        }
+
+        // YouTube link load na hole, video r title diye SoundCloud e khoja hoy
         const { hostname } = new URL(query.trim());
         if (!/(^|\.)(youtube\.com|youtu\.be)$/.test(hostname)) return res;
 
