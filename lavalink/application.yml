@@ -14,7 +14,7 @@ lavalink:
     sources:
       youtube: false      # purono built-in bondho, plugin use hobe
       bandcamp: true
-      soundcloud: true
+      soundcloud: false   # purono source bondho, soundy plugin use hobe
       twitch: true
       vimeo: true
       http: false
@@ -27,6 +27,8 @@ lavalink:
     soundcloudSearchEnabled: true
 
 plugins:
+  soundy:
+    enabled: true
   youtube:
     enabled: true
     allowSearch: true

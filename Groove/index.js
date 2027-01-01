@@ -256,7 +256,7 @@ client.poru.resolve = async (options, node) => {
         if (!title) return res;
 
         console.log(`[sc-fallback] YouTube fail, SoundCloud e khojchi: ${title}`);
-        const fallback = await originalResolve({ ...options, query: title, source: 'scsearch' }, node);
+        const fallback = await originalResolve({ ...options, query: title.split('|')[0].trim() || title, source: 'scsearch' }, node);
         return fallback?.tracks?.length ? fallback : res;
     } catch {
         return res;

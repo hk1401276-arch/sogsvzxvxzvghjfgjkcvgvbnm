@@ -13,6 +13,8 @@ RUN apt-get update \
 
 WORKDIR /app/lavalink
 RUN curl -fL -o Lavalink.jar "https://github.com/lavalink-devs/Lavalink/releases/download/${LAVALINK_VERSION}/Lavalink.jar"
+RUN curl -fL --create-dirs -o plugins/soundy-plugin-2.0.0.jar "https://github.com/lpaiu-cs/soundy-plugin/releases/download/v2.0.0/soundy-plugin-2.0.0.jar" \
+ && echo "a727e0e805ea039a93332d018362423b8a425de9cd18911bc2fca57c9fac326d  plugins/soundy-plugin-2.0.0.jar" | sha256sum -c -
 
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
